@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "720197033349",
+    "project_id": "sono-economi",
+    "storage_bucket": "sono-economi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:720197033349:android:f8d9b05478ae4cd593b8ec",
+        "android_client_info": {
+          "package_name": "com.sonoeconomi.sono_economi_flutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "720197033349-quc799i0823347o1pmt4svccqltopauj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCctPy9u1inKet-l2eKnjqkSUYc9L9YFFw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "720197033349-quc799i0823347o1pmt4svccqltopauj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
