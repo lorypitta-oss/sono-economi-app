@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,11 +11,30 @@ import 'theme/scout_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+
+  String? startupError;
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    ).timeout(const Duration(seconds: 8));
+  } catch (e, st) {
+    startupError = 'Errore Firebase:\n$e\n\n$st';
+  }
+
+  if (startupError == null) {
+    try {
+      await RiveNative.init().timeout(const Duration(seconds: 8));
+    } catch (e, st) {
+      startupError = 'Errore RiveNative:\n$e\n\n$st';
+    }
+  }
+
+  runApp(
+    startupError != null
+        ? _StartupErrorApp(error: startupError)
+        : const SonoEconomiApp(),
   );
-  await RiveNative.init();
-  runApp(const SonoEconomiApp());
 }
 
 class SonoEconomiApp extends StatelessWidget {
@@ -28,6 +49,34 @@ class SonoEconomiApp extends StatelessWidget {
       builder: (context, child) =>
           _WebPhoneFrame(child: child ?? const SizedBox.shrink()),
       home: const DiarioHomePage(),
+    );
+  }
+}
+
+class _StartupErrorApp extends StatelessWidget {
+  final String error;
+  const _StartupErrorApp({required this.error});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: const Color(0xFFF6F1E7),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: SelectableText(
+              error,
+              style: const TextStyle(
+                color: Color(0xFFB53D1C),
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
