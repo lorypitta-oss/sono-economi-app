@@ -3,57 +3,86 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingStart="4dp"
-    android:paddingEnd="4dp"
-    android:paddingTop="2dp"
-    android:paddingBottom="2dp">
+    android:padding="2dp">
 
+    <!-- 1. Immagine PNG della cassa scontornata -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Cassa Sono Economi"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_cassa_bg" />
+
+    <!-- 2. Griglia invisibile per posizionare il saldo esattamente sul display -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="10dp"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:weightSum="100">
 
-        <!-- Schermo totale sopra la cassa -->
-        <TextView
-            android:id="@+id/widget_balance"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="74dp"
-            android:background="@drawable/widget_screen_bg"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="2dp"
-            android:text="0,00 €"
-            android:textColor="#2B2620"
-            android:textSize="11.5sp"
-            android:textStyle="bold" />
-
-        <!-- Corpo della cassa -->
-        <ImageView
+        <!-- Spazio sopra il display (circa 12% dell'altezza) -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:contentDescription="Cassa Sono Economi"
-            android:scaleType="fitCenter"
-            android:src="@drawable/widget_register_body" />
+            android:layout_weight="12" />
+
+        <!-- Fascia del display (circa 30% dell'altezza) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="30"
+            android:orientation="horizontal"
+            android:weightSum="100">
+
+            <!-- Margine sinistro prima del display (14%) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="14" />
+
+            <!-- Saldo in stile elettronico luminoso (larghezza 52%) -->
+            <TextView
+                android:id="@+id/widget_balance"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="52"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:shadowColor="#66E5FF"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="8"
+                android:text="0,00 €"
+                android:textColor="#ECFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <!-- Spazio a destra occupato dallo scontrino (34%) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="34" />
+        </LinearLayout>
+
+        <!-- Resto della cassa sotto il display (58%) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="58" />
     </LinearLayout>
 
-    <!-- Pulsante + in basso al centro -->
+    <!-- 3. Pulsante + più grande e facile da cliccare -->
     <TextView
         android:id="@+id/widget_add_btn"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
         android:layout_gravity="bottom|center_horizontal"
         android:background="@drawable/widget_fab_plus_bg"
         android:gravity="center"
         android:text="+"
         android:textColor="#2B2620"
-        android:textSize="17sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 </FrameLayout>
