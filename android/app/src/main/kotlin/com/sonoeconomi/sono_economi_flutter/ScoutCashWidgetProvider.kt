@@ -47,8 +47,8 @@ class ScoutCashWidgetProvider : AppWidgetProvider() {
         val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110)
         val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
 
-        // Resta cassa in 2x2; passa al foglio lista solo quando viene allargato
-        val isExpanded = minWidth >= 230 || minHeight >= 230
+        // Resta cassa in 2x1; passa al foglio a righe appena viene espanso in altezza
+        val isExpanded = minHeight >= 120
         val layoutId = if (isExpanded) R.layout.widget_scout_large else R.layout.widget_scout_small
         val views = RemoteViews(context.packageName, layoutId)
 
