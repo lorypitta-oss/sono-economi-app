@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="18dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- Schermo totale sopra la cassa -->
+        <TextView
+            android:id="@+id/widget_balance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="86dp"
+            android:background="@drawable/widget_screen_bg"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="0,00 €"
+            android:textColor="#2B2620"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Corpo della cassa -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="Cassa Sono Economi"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_register_body" />
+    </LinearLayout>
+
+    <!-- Pulsante + in basso al centro -->
+    <TextView
+        android:id="@+id/widget_add_btn"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/widget_fab_plus_bg"
+        android:gravity="center"
+        android:text="+"
+        android:textColor="#2B2620"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+</FrameLayout>

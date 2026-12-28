@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/scout_transaction.dart';
+import '../services/home_widget_service.dart';
 import '../services/scout_repository.dart';
 import '../theme/scout_theme.dart';
 import '../utils/scout_helpers.dart';
@@ -46,6 +47,7 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
   StreamSubscription<User?>? _authSub;
   StreamSubscription<TransactionList>? _txSub;
   StreamSubscription<CategoryMap>? _catSub;
+  StreamSubscription<Uri?>? _widgetSub;
   Timer? _scrollDecayTimer;
   Timer? _copiedResetTimer;
   Timer? _freshStampTimer;
@@ -87,6 +89,7 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
           _loading = false;
           _loadError = null;
         });
+        _syncHomeWidget();
       },
       onError: (_) {
         if (!mounted) return;
@@ -100,6 +103,8 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
     _catSub = _repo.watchCategories().listen((cats) {
       _categoriesNotifier.value = cats;
     });
+
+    _widgetSub = HomeWidgetService.listenAddAction(_handleWidgetAddRequest);
   }
 
   @override
@@ -107,6 +112,7 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
     _authSub?.cancel();
     _txSub?.cancel();
     _catSub?.cancel();
+    _widgetSub?.cancel();
     _scrollDecayTimer?.cancel();
     _copiedResetTimer?.cancel();
     _freshStampTimer?.cancel();
@@ -177,7 +183,70 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
     );
   }
 
-  Future<void> _openLoginDialog(int currentWolfMood) async {
+  void _syncHomeWidget() {
+    final yearTx = _computeYearTransactions();
+    double balance = 0;
+    for (final tx in yearTx) {
+      balance += tx.isIncome ? tx.amount : -tx.amount;
+    }
+
+    final recentItems = yearTx.take(6).map((tx) {
+      final title = tx.note.trim().isNotEmpty
+          ? '${tx.category} · ${tx.note.trim()}'
+          : tx.category;
+      return <String, String>{
+        'type': tx.type,
+        'title': title,
+        'amount': ScoutHelpers.formatEuro(tx.amount),
+      };
+    }).toList();
+
+    HomeWidgetService.sync(
+      formattedBalance: ScoutHelpers.formatEuro(balance),
+      recentItems: recentItems,
+    );
+  }
+
+  void _handleWidgetAddRequest() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      if (_isEconomo) {
+        await _openNewTransaction();
+      } else {
+        final loggedIn = await _openLoginDialog(
+          _lastWolfMood < 0 ? 0 : _lastWolfMood,
+        );
+        if (loggedIn && mounted) {
+          await _openNewTransaction();
+        }
+      }
+    });
+  }
+
+  Future<void> _openNewTransaction() async {
+    if (!_isEconomo) return;
+    await Navigator.of(context).push<void>(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 340),
+        reverseTransitionDuration: const Duration(milliseconds: 260),
+        pageBuilder: (ctx, anim, secAnim) => TransactionSheet(
+          categoriesListenable: _categoriesNotifier,
+          onSave: _handleSaveTransaction,
+          onAddCategory: _handleAddCategory,
+          onDeleteCategory: _handleDeleteCategory,
+        ),
+        transitionsBuilder: (ctx, anim, secAnim, child) => SharedAxisTransition(
+          animation: anim,
+          secondaryAnimation: secAnim,
+          transitionType: SharedAxisTransitionType.scaled,
+          fillColor: ScoutColors.paper,
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  Future<bool> _openLoginDialog(int currentWolfMood) async {
     final loginWolfCtrl = ScoutWolfController()..setMood(currentWolfMood);
     final loggedIn = await showEconomoLoginDialog(
       context: context,
@@ -196,6 +265,7 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
       _heroWolfCtrl.triggerPet();
       _showToast('Modalità Economo sbloccata!');
     }
+    return loggedIn;
   }
 
   Future<void> _signOut() async {
@@ -479,7 +549,10 @@ class _DiarioHomePageState extends State<DiarioHomePage> {
                       allTimeBalance: allTimeBalance,
                       selectedYear: _selectedYear,
                       availableYears: availableYears,
-                      onYearChanged: (yr) => setState(() => _selectedYear = yr),
+                      onYearChanged: (yr) {
+                        setState(() => _selectedYear = yr);
+                        _syncHomeWidget();
+                      },
                       onShareWhatsApp: () => _handleCopyWhatsApp(
                         balance: balance,
                         totalIncome: totalIncome,

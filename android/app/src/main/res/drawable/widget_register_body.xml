@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="120">
+
+    <!-- Corpo principale della cassa -->
+    <path
+        android:fillColor="#EFE7D8"
+        android:strokeColor="#2B2620"
+        android:strokeWidth="5"
+        android:pathData="M34,10 L166,10 Q178,10 180,22 L188,82 L12,82 L20,22 Q22,10 34,10 Z" />
+
+    <!-- Base / cassetto inferiore -->
+    <path
+        android:fillColor="#DFD5C3"
+        android:strokeColor="#2B2620"
+        android:strokeWidth="5"
+        android:pathData="M14,82 L186,82 Q194,82 194,90 L194,102 Q194,110 186,110 L14,110 Q6,110 6,102 L6,90 Q6,82 14,82 Z" />
+
+    <!-- Prima fila di tasti -->
+    <path android:fillColor="#2F6F4E" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M37,32 A7,7 0 1,0 51,32 A7,7 0 1,0 37,32 Z" />
+    <path android:fillColor="#2F6F4E" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M65,32 A7,7 0 1,0 79,32 A7,7 0 1,0 65,32 Z" />
+    <path android:fillColor="#2F6F4E" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M93,32 A7,7 0 1,0 107,32 A7,7 0 1,0 93,32 Z" />
+    <path android:fillColor="#2F6F4E" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M121,32 A7,7 0 1,0 135,32 A7,7 0 1,0 121,32 Z" />
+    <path android:fillColor="#D95D39" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M149,32 A7,7 0 1,0 163,32 A7,7 0 1,0 149,32 Z" />
+
+    <!-- Seconda fila di tasti -->
+    <path android:fillColor="#FFFDF8" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M33,56 A7,7 0 1,0 47,56 A7,7 0 1,0 33,56 Z" />
+    <path android:fillColor="#FFFDF8" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M63,56 A7,7 0 1,0 77,56 A7,7 0 1,0 63,56 Z" />
+    <path android:fillColor="#FFFDF8" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M93,56 A7,7 0 1,0 107,56 A7,7 0 1,0 93,56 Z" />
+    <path android:fillColor="#FFFDF8" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M123,56 A7,7 0 1,0 137,56 A7,7 0 1,0 123,56 Z" />
+    <path android:fillColor="#F2C14E" android:strokeColor="#2B2620" android:strokeWidth="3"
+        android:pathData="M153,56 A7,7 0 1,0 167,56 A7,7 0 1,0 153,56 Z" />
+</vector>

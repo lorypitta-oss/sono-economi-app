@@ -42,6 +42,7 @@ dependencies:
   google_fonts: ^9.0.0
   intl: ^0.20.3
   animations: ^3.0.0
+  home_widget: ^0.11.0
 
 dev_dependencies:
   flutter_test:
