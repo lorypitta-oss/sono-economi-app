@@ -44,9 +44,10 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <View
+    <ImageView
         android:id="@+id/row_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E5DBC9" />
+        android:background="#E5DBC9"
+        android:contentDescription="@null" />
 </LinearLayout>
